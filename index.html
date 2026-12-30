@@ -805,4 +805,15 @@ function loop(){
  V.set(me.position.x,me.position.y+13,me.position.z).project(cam);$('name').hidden=!me.visible||fp||V.z>1;$('name').style.left=(V.x+1)/2*innerWidth+'px';$('name').style.top=(1-V.y)/2*innerHeight+'px';
 }
 loop();
+
+document.querySelectorAll('button').forEach(b=>{
+  if(b.textContent.trim()==='채널'){
+    b.style.setProperty('position','fixed','important');
+    b.style.setProperty('right','18px','important');
+    b.style.setProperty('top','150px','important');
+    b.style.setProperty('z-index','100000','important');
+    b.style.setProperty('display','inline-flex','important');
+  }
+});
+
 </script></body></html>
