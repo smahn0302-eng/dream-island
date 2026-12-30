@@ -43,6 +43,23 @@ button.p{background:#dc5a34;color:#fff}.row{display:flex;gap:6px;flex-wrap:wrap}
 #modal.channelPick #mx{background:#263246;color:#fff;justify-self:end}
 #modal.channelPick .channel-note{grid-column:1/-1;color:#9caec5;font-size:11px;line-height:1.5}
 @media(max-width:420px){#modal.channelPick #mb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#bChannel{
+  position:fixed!important;
+  right:12px!important;
+  top:150px!important;
+  z-index:100000!important;
+  display:inline-flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  padding:10px 16px!important;
+  background:#2878ed!important;
+  color:white!important;
+  border:2px solid white!important;
+  border-radius:14px!important;
+  font-size:16px!important;
+  font-weight:bold!important;
+  cursor:pointer!important;
+}
 </style></head><body>
 <div id="hud" hidden>
 <div id="tl"><div class="chip">🪙 <b id="coin">0</b></div><div class="chip" id="place"></div><div class="row"><button id="bMap">지도</button><button id="bBag">🎒 가방</button><button id="bView">시점</button><button id="bMe">내 정보</button><button id="bChannel">채널</button><button id="bPanel" class="p" hidden>패널</button></div></div>
