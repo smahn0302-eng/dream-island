@@ -143,7 +143,13 @@ async function heartbeatChannel(){
   const raw=await channelCall('dream_channel_heartbeat');const d=Array.isArray(raw)?raw[0]:raw;
   if(!d||d.channel_no===undefined)throw new Error('채널 상태 응답이 비어 있어요. 채널 버튼에서 다시 입장해 주세요.');
   channelNo=d.channel_no;channelLabel(d.status,d.channel_no,d.queue_position);
-  if(d.status==='active'&&d.channel_no>=1&&d.channel_no<=10)log('대기열에서 채널 '+d.channel_no+'에 입장했어요.');
+ if(d.status==='active'&&d.channel_no>=1&&d.channel_no<=10&&
+ (heartbeatChannel.lastStatus!==d.status||
+  heartbeatChannel.lastChannelNo!==d.channel_no)){
+  log('대기열에서 채널 '+d.channel_no+'에 입장했어요.');
+}
+heartbeatChannel.lastStatus=d.status;
+heartbeatChannel.lastChannelNo=d.channel_no;
  }catch(e){console.warn('channel heartbeat',e);$('channelTag').hidden=true;clearInterval(channelTimer);channelTimer=null}
  finally{channelBusy=false}
 }
