@@ -124,17 +124,53 @@ function channelError(e){
 }
 async function joinChannel(channel=1,secret=false){
  if(!saved){channelError(new Error('로그인이 필요합니다.'));return}
- if(channelBusy)return;channelBusy=true;
+ if(channelBusy)return;
+ channelBusy=true;
  try{
-  const raw=await channelCall('dream_channel_join',{p_channel_no:Number(channel),p_secret:Boolean(secret)});
+  const raw=await channelCall('dream_channel_join',{
+   p_channel_no:Number(channel),
+   p_secret:Boolean(secret)
+  });
   const d=Array.isArray(raw)?raw[0]:raw;
-  if(!d||d.channel_no===undefined)throw new Error('채널 서버에서 입장 결과를 받지 못했어요. Supabase SQL 설정을 확인해 주세요.');
-  channelNo=d.channel_no;channelLabel(d.status,d.channel_no,d.queue_position);
-  if(!channelTimer)channelTimer=setInterval(heartbeatChannel,20000);
-  $('modal').hidden=true;$('modal').classList.remove('channelPick');
-  log(d.status==='queued'?'채널 '+channel+' 대기열에 등록됐어요.':(secret?'Secret 서버에 입장했어요.':'채널 '+channel+'에 입장했어요.'));
- }catch(e){channelError(e);console.error(e)}
- finally{channelBusy=false}
+  if(!d||d.channel_no===undefined){
+   throw new Error('채널 서버에서 입장 결과를 받지 못했어요.');
+  }
+
+  channelNo=d.channel_no;
+  channelLabel(d.status,d.channel_no,d.queue_position);
+
+  if(!channelTimer){
+   channelTimer=setInterval(heartbeatChannel,20000);
+  }
+
+  $('modal').hidden=true;
+  $('modal').classList.remove('channelPick');
+
+  if(d.status==='queued'){
+   log('대기열 등록 완료! 현재 '+d.queue_position+'번째입니다.');
+  }else{
+   log(secret?'Secret 서버에 입장했어요.':'채널 '+d.channel_no+'에 입장했어요.');
+  }
+
+ }catch(e){
+  channelError(e);
+  console.error(e);
+ }finally{
+  channelBusy=false;
+ }
+}
+if (d.status === 'queued') {
+  $('modal').hidden = true;
+  $('modal').classList.remove('channelPick');
+
+  log('대기열 전용 서버에 입장했어요. 현재 대기 순서: ' + d.queue_position + '번째');
+} else {
+  $('modal').hidden = true;
+  $('modal').classList.remove('channelPick');
+
+  log(secret
+    ? 'Secret 서버에 입장했어요.'
+    : '채널 ' + d.channel_no + '에 입장했어요.');
 }
 async function heartbeatChannel(){
  if(!saved||channelBusy)return;
